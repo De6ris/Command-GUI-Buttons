@@ -1,20 +1,14 @@
 package work.msdnicrosoft.commandbuttons.gui;
 
-//#if MC < 12000
-//$$ import com.mojang.blaze3d.vertex.PoseStack;
-//#endif
 import io.github.cottonmc.cotton.gui.GuiDescription;
 import io.github.cottonmc.cotton.gui.client.CottonClientScreen;
 import lombok.Getter;
 import lombok.Setter;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
-//#if MC >= 12109
 import net.minecraft.client.input.KeyEvent;
-//#endif
 import org.jetbrains.annotations.Nullable;
-import org.lwjgl.glfw.GLFW;
+import org.lwjgl.sdl.SDLKeycode;
 
 @Getter
 @Setter
@@ -30,54 +24,6 @@ public class WrapperCommandGUIScreen extends CottonClientScreen {
         super(description);
     }
 
-
-    // Do not render background color in-game
-    @Override
-    public void renderBackground(
-            //#if MC > 11904
-            GuiGraphics guiGraphics
-            //#if MC > 12001
-            ,int mouseX,
-            int mouseY,
-            float partialTick
-            //#endif
-            //#else
-            //$$ PoseStack poseStack
-            //#if MC < 11904
-            //$$ ,int vOffset
-            //#endif
-            //#endif
-    ) {
-        if (this.minecraft != null) {
-            //#if MC >= 11906
-            if (this.minecraft.level == null) {
-                this.renderPanorama(guiGraphics, 0.32F);
-            }
-            this.renderBlurredBackground(
-                    //#if MC > 12106
-                    guiGraphics
-                    //#elseif MC >=12102
-                    //#else
-                    //$$ 0.32F
-                    //#endif
-            );
-            this.renderMenuBackground(guiGraphics);
-            //#else
-            //$$ if (this.minecraft.level == null) {
-            //$$ this.renderDirtBackground(
-            //#if MC > 11904
-            //$$ guiGraphics
-            //#elseif MC > 11903
-            //$$ poseStack
-            //#else
-            //$$ vOffset
-            //#endif
-            //$$ );
-            //$$ }
-            //#endif
-        }
-    }
-
     @Override
     public void removed() {
         if (this.closeCallback != null) {
@@ -87,35 +33,16 @@ public class WrapperCommandGUIScreen extends CottonClientScreen {
     }
 
     @Override
-    public boolean keyPressed(
-            //#if MC >= 12109
-            KeyEvent input
-            //#else
-            //$$ int ch, int keyCode, int modifiers
-            //#endif
-    ) {
+    public boolean keyPressed(KeyEvent input) {
         // Support for returning to previous screens.
-        boolean isEscapeKey =
-                //#if MC >= 12109
-                input.key() == GLFW.GLFW_KEY_ESCAPE
-                //#else
-                //$$ ch == GLFW.GLFW_KEY_ESCAPE
-                //#endif
-                ;
+        boolean isEscapeKey = input.key() == SDLKeycode.SDLK_ESCAPE;
         if (isEscapeKey && this.parent != null) {
-            Minecraft.getInstance().setScreen(this.parent);
+            Minecraft.getInstance().setScreenAndShow(this.parent);
             if (this.returnAction != null) {
-                // Need to apply list update in the main screen.
                 this.returnAction.run();
             }
             return true;
         }
-        return super.keyPressed(
-                //#if MC >= 12109
-                input
-                //#else
-                //$$ ch, keyCode, modifiers
-                //#endif
-        );
+        return super.keyPressed(input);
     }
 }

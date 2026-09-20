@@ -24,7 +24,7 @@ jobs:
         uses: actions/setup-java@v6
         with:
           distribution: 'zulu'
-          java-version: 21
+          java-version: 25
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v6
@@ -45,5 +45,4 @@ jobs:
           name: Build-Artifacts
           path: |
             LICENSE
-            fabricWrapper/build/libs/*.jar
-            fabricWrapper/build/tmp/submods/META-INF/jars/*.jar
+            build/libs/*.jar

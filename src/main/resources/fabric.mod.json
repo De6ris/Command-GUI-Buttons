@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "id": "${mod_id}-${minecraft_version_id}",
+  "id": "${mod_id}",
   "version": "${mod_version}",
-  "name": "${mod_name} for MC ${minecraft_version_out}",
+  "name": "${mod_name}",
   "description": "Create GUI buttons in-game to execute commands",
   "authors": [
     "JosephG",
@@ -31,16 +31,11 @@
     "${mod_id}.mixins.json"
   ],
   "depends": {
-    "fabric-key-binding-api-v1": "*",
-    "minecraft": "${minecraft_dependency}",
+    "fabric-key-mapping-api-v1": "*",
+    "minecraft": ">=${minecraft_version}",
     "libgui": "*"
   },
   "custom": {
-    "modmenu:clientsideOnly": true,
-    "modmenu:parent": "${mod_id}",
-    "modmenu": {
-      "clientsideOnly": true,
-      "parent": "${mod_id}"
-    }
+    "modmenu:clientsideOnly": true
   }
 }
