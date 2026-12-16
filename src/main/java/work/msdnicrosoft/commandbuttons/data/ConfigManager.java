@@ -3,7 +3,6 @@ package work.msdnicrosoft.commandbuttons.data;
 import com.google.common.collect.Lists;
 import com.google.gson.*;
 import com.google.gson.reflect.TypeToken;
-import lombok.Getter;
 import org.jetbrains.annotations.NotNull;
 import work.msdnicrosoft.commandbuttons.CommandButtonsReference;
 
@@ -18,10 +17,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ConfigManager {
-    @Getter
     private static final List<CommandItem> data = Lists.newArrayList();
     private static final File configDir = new File("./config/command-gui-buttons");
     private static final Path configFilePath = configDir.toPath().resolve("commands.json");
+
+    public static List<CommandItem> getData() {
+        return data;
+    }
 
     private static void saveToFile() {
         if (data.isEmpty()) {
@@ -45,8 +47,6 @@ public class ConfigManager {
             CommandButtonsReference.getLogger().error("Failed to write commands data: ", e);
             CommandButtonsReference.getLogger().warn("Data: {}", string);
         }
-
-        loadFromFile();
     }
 
     private static void loadFromFile() {

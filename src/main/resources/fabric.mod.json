@@ -20,20 +20,18 @@
   "license": "${mod_license}",
   "environment": "client",
   "entrypoints": {
-    "main": [
+    "client": [
       "work.msdnicrosoft.commandbuttons.CommandButtons"
     ],
     "modmenu": [
       "work.msdnicrosoft.commandbuttons.compat.ModMenuCompat"
     ]
   },
-  "mixins": [
-    "${mod_id}.mixins.json"
-  ],
   "depends": {
-    "fabric-key-mapping-api-v1": "*",
-    "minecraft": ">=${minecraft_version}",
-    "libgui": "*"
+    "fabricloader": ">=${fabric_loader_version}",
+    "fabric-api": "*",
+    "minecraft": "~${minecraft_version}",
+    "java": ">=25"
   },
   "custom": {
     "modmenu:clientsideOnly": true

@@ -1,9 +1,9 @@
 package work.msdnicrosoft.commandbuttons;
 
-import net.fabricmc.api.ModInitializer;
+import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.impl.client.keymapping.KeyMappingRegistryImpl;
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
@@ -11,18 +11,19 @@ import org.jetbrains.annotations.NotNull;
 import work.msdnicrosoft.commandbuttons.command.CommandReload;
 import work.msdnicrosoft.commandbuttons.data.ConfigManager;
 import work.msdnicrosoft.commandbuttons.gui.CommandGUI;
-import work.msdnicrosoft.commandbuttons.gui.WrapperCommandGUIScreen;
 
-public class CommandButtons implements ModInitializer {
+public class CommandButtons implements ClientModInitializer {
     @Override
-    public void onInitialize() {
+    public void onInitializeClient() {
         ConfigManager.init();
 
-        KeyMapping keyBinding = KeyMappingRegistryImpl.registerKeyMapping(CommandButtonsReference.OPEN_GUI_KEY_MAPPING);
+        KeyMapping keyBinding = KeyMappingHelper.registerKeyMapping(CommandButtonsReference.OPEN_GUI_KEY_MAPPING);
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (keyBinding.consumeClick()) {
-                Minecraft.getInstance().setScreenAndShow(new WrapperCommandGUIScreen(new CommandGUI()));
+                if (client.gui.screen() == null) {
+                    client.setScreenAndShow(new CommandGUI(null));
+                }
             }
         });
 

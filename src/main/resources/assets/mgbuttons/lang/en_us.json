@@ -1,0 +1,19 @@
+{
+  "mgbuttons.gui.edit.create": "Add Command Button",
+  "mgbuttons.gui.edit.title": "Edit Command Button",
+  "mgbuttons.gui.edit.name": "Name",
+  "mgbuttons.gui.edit.type": "Type command or chat message...",
+  "mgbuttons.gui.edit.type_with_index": "Command %s",
+  "mgbuttons.gui.edit.add": "Add command",
+  "mgbuttons.gui.edit.up": "Move up",
+  "mgbuttons.gui.edit.down": "Move down",
+  "mgbuttons.gui.edit.delete": "Delete command",
+  "mgbuttons.gui.main.add": "Add Button",
+  "mgbuttons.gui.main.mode": "Mode",
+  "mgbuttons.gui.main.run": "Run mode",
+  "mgbuttons.gui.main.edit": "Edit mode",
+  "mgbuttons.gui.main.delete": "Delete mode",
+  "mgbuttons.gui.main.search": "Search...",
+  "mgbuttons.key.opengui": "Open GUI",
+  "key.category.mgbuttons.category": "Command GUI Buttons"
+}

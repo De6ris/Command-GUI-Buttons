@@ -1,0 +1,19 @@
+{
+  "mgbuttons.gui.edit.create": "添加命令按钮",
+  "mgbuttons.gui.edit.title": "编辑命令按钮",
+  "mgbuttons.gui.edit.name": "名称",
+  "mgbuttons.gui.edit.type": "输入命令或聊天消息…",
+  "mgbuttons.gui.edit.type_with_index": "命令 %s",
+  "mgbuttons.gui.edit.add": "添加命令",
+  "mgbuttons.gui.edit.up": "上移",
+  "mgbuttons.gui.edit.down": "下移",
+  "mgbuttons.gui.edit.delete": "删除命令",
+  "mgbuttons.gui.main.add": "添加按钮",
+  "mgbuttons.gui.main.mode": "模式",
+  "mgbuttons.gui.main.run": "执行模式",
+  "mgbuttons.gui.main.edit": "编辑模式",
+  "mgbuttons.gui.main.delete": "删除模式",
+  "mgbuttons.gui.main.search": "搜索…",
+  "mgbuttons.key.opengui": "打开界面",
+  "key.category.mgbuttons.category": "Command GUI Buttons"
+}

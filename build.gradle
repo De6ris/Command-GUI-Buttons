@@ -1,7 +1,5 @@
 plugins {
     alias(libs.plugins.loom)
-    alias(libs.plugins.yamlang)
-    alias(libs.plugins.replace.token)
 }
 
 version = project.mod_version
@@ -13,29 +11,9 @@ base {
 
 repositories {
     maven {
-        name = "CottonMC"
-        url = "https://staging.alexiil.uk/maven"
-        content { includeGroupAndSubgroups("io.github.cottonmc") }
-    }
-
-    maven {
-        name = "Modrinth Maven"
-        url = "https://api.modrinth.com/maven"
-    }
-
-    maven {
-        name = "TerraformersMC"
         url = "https://maven.terraformersmc.com/releases/"
         content { includeGroupAndSubgroups("com.terraformersmc") }
     }
-
-    maven {
-        name = "Nyan Maven"
-        url = "https://maven.hendrixshen.moe/releases"
-    }
-
-    mavenCentral()
-    mavenLocal()
 }
 
 dependencies {
@@ -45,15 +23,9 @@ dependencies {
     implementation libs.fabric.api
 
     // Dependencies
-    compileOnly libs.libgui
     compileOnly libs.modmenu
 
-    // Annotation processor
-    compileOnly libs.lombok
-    annotationProcessor libs.lombok
-
     // Make development client more comfortable.
-    localRuntime libs.libgui
     localRuntime libs.modmenu
 }
 
@@ -81,11 +53,6 @@ tasks.named("runClient") {
 }
 
 loom {
-    runConfigs.configureEach {
-        // Dump modified classes automatically.
-        property("mixin.debug.export", "true")
-    }
-
     // We need large window.
     runConfigs.client {
         programArgs([
@@ -98,18 +65,6 @@ loom {
     }
 }
 
-replaceToken {
-    targetSourceSets.set([sourceSets.main])
-
-    replace("@MOD_ID@", project.mod_id)
-    replaceIn("work/msdnicrosoft/commandbuttons/CommandButtonsReference")
-}
-
-yamlang {
-    targetSourceSets = [sourceSets.main]
-    inputDir = 'assets/mgbuttons/lang'
-}
-
 processResources {
     filteringCharset = "UTF-8"
     outputs.upToDateWhen { false }
@@ -120,6 +75,7 @@ processResources {
     inputs.property("mod_sources", project.mod_sources)
     inputs.property("mod_version", project.version)
     inputs.property("minecraft_version", libs.versions.minecraft.get())
+    inputs.property("fabric_loader_version", libs.versions.fabric.loader.get())
 
     filesMatching("fabric.mod.json") {
         expand([
@@ -129,6 +85,7 @@ processResources {
                 "mod_sources"     : inputs.properties["mod_sources"],
                 "mod_version"     : inputs.properties["mod_version"],
                 "minecraft_version": inputs.properties["minecraft_version"],
+                "fabric_loader_version": inputs.properties["fabric_loader_version"],
         ])
     }
 }

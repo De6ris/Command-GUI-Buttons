@@ -19,27 +19,7 @@ Command GUI Buttons 是 Minecraft 的 Fabric 模组，允许用户在其客户�
 
 ## 依赖
 
-| 依赖         | 类型 | 链接                                                                                                                                 |
-|------------|----|------------------------------------------------------------------------------------------------------------------------------------|
-| Fabric API | 必须 | [CurseForge](https://www.curseforge.com/minecraft/mc-mods/fabric-api) \| [Modrinth](https://modrinth.com/mod/fabric-api/)          |
-| LibGui     | 必须 | [GitHub](https://github.com/CottonMC/LibGui/releases) \| [Maven(不推荐)](https://staging.alexiil.uk/maven/io/github/cottonmc/LibGui/) |
-
-为了方便，下方已列出下载链接：
-
-| Minecraft 版本 | Fabric API                                                                                                                                                        | LibGui (**请使用给定的版本**)                                                          |
-|--------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------|
-| 1.16.5       | [CurseForge](https://www.curseforge.com/minecraft/mc-mods/fabric-api/files?version=1.16.5) \| [Modrinth](https://modrinth.com/mod/fabric-api/versions?g=1.16.5)   | 3.4.0 [GitHub](https://github.com/CottonMC/LibGui/releases/tag/3.4.0)          |
-| 1.17.1       | [CurseForge](https://www.curseforge.com/minecraft/mc-mods/fabric-api/files?version=1.17.1) \| [Modrinth](https://modrinth.com/mod/fabric-api/versions?g=1.17.1)   | 4.2.3 [GitHub](https://github.com/CottonMC/LibGui/releases/tag/4.2.3)          |
-| 1.18.2       | [CurseForge](https://www.curseforge.com/minecraft/mc-mods/fabric-api/files?version=1.18.2) \| [Modrinth](https://modrinth.com/mod/fabric-api/versions?g=1.18.2)   | 5.4.2 [GitHub](https://github.com/CottonMC/LibGui/releases/tag/5.4.2)          |
-| 1.19.2       | [CurseForge](https://www.curseforge.com/minecraft/mc-mods/fabric-api/files?version=1.19.2) \| [Modrinth](https://modrinth.com/mod/fabric-api/versions?g=1.19.2)   | 6.4.0 [GitHub](https://github.com/CottonMC/LibGui/releases/tag/6.4.0)          |
-| 1.19.3       | [CurseForge](https://www.curseforge.com/minecraft/mc-mods/fabric-api/files?version=1.19.3) \| [Modrinth](https://modrinth.com/mod/fabric-api/versions?g=1.19.3)   | 6.5.3 [GitHub](https://github.com/CottonMC/LibGui/releases/tag/6.5.3)          |
-| 1.19.4       | [CurseForge](https://www.curseforge.com/minecraft/mc-mods/fabric-api/files?version=1.19.4) \| [Modrinth](https://modrinth.com/mod/fabric-api/versions?g=1.19.4)   | 7.1.1 [GitHub](https://github.com/CottonMC/LibGui/releases/tag/7.1.1)          |
-| 1.20.6       | [CurseForge](https://www.curseforge.com/minecraft/mc-mods/fabric-api/files?version=1.20.6) \| [Modrinth](https://modrinth.com/mod/fabric-api/versions?g=1.20.6)   | 10.0.0 [GitHub](https://github.com/CottonMC/LibGui/releases/tag/10.0.0)        |
-| 1.21.1       | [CurseForge](https://www.curseforge.com/minecraft/mc-mods/fabric-api/files?version=1.21.1) \| [Modrinth](https://modrinth.com/mod/fabric-api/versions?g=1.21.1)   | 11.1.0+1.21 [GitHub](https://github.com/CottonMC/LibGui/releases/tag/11.1.0)   |
-| 1.21.5       | [CurseForge](https://www.curseforge.com/minecraft/mc-mods/fabric-api/files?version=1.21.5) \| [Modrinth](https://modrinth.com/mod/fabric-api/versions?g=1.21.5)   | 13.1.0+1.21.5 [GitHub](https://github.com/CottonMC/LibGui/releases/tag/13.1.0) |
-| 1.21.8       | [CurseForge](https://www.curseforge.com/minecraft/mc-mods/fabric-api/files?version=1.21.8) \| [Modrinth](https://modrinth.com/mod/fabric-api/versions?g=1.21.8)   | 14.0.0+1.21.6 [GitHub](https://github.com/CottonMC/LibGui/releases/tag/14.0.0) |
-| 1.21.10      | [CurseForge](https://www.curseforge.com/minecraft/mc-mods/fabric-api/files?version=1.21.10) \| [Modrinth](https://modrinth.com/mod/fabric-api/versions?g=1.21.10) | 15.0.0 [GitHub](https://github.com/CottonMC/LibGui/releases/tag/15.0.0)        |
-| 1.21.11      | [CurseForge](https://www.curseforge.com/minecraft/mc-mods/fabric-api/files?version=1.21.11) \| [Modrinth](https://modrinth.com/mod/fabric-api/versions?g=1.21.11) | 15.0.0 [GitHub](https://github.com/CottonMC/LibGui/releases/tag/15.1.0)        |
+Minecraft 26.4 需要 Java 25、Fabric Loader 0.20.1 或更高版本，以及 [Fabric API](https://modrinth.com/mod/fabric-api/versions?g=26.4)。[Mod Menu](https://modrinth.com/mod/modmenu) 可选。
 
 ## 功能
 
@@ -48,15 +28,11 @@ Command GUI Buttons 是 Minecraft 的 Fabric 模组，允许用户在其客户�
 - 自定义顺序执行命令或发送聊天消息
 - 搜索按钮 (**区分大小写**)
 
-![Main Page](./.github/preview/main_page.png)
-![Command Edit](./.github/preview/command.png)
-![Message Edit](.github/preview/message.png)
-
 ## 如何使用
 
-- 使用 <kbd>G</kbd> 键调出游戏内的菜单
-- 键入要保存的按钮名称及其命令
-- 按游戏内 `+` 按钮
+- 在游戏内按 <kbd>G</kbd> 打开菜单。
+- 选择 **添加按钮**，输入按钮名称。每输入一条命令或聊天消息，按 **+** 或 <kbd>Enter</kbd> 添加，最后选择 **完成** 保存。
+- 在 **执行模式** 下点击按钮，会依次执行命令或发送消息。点击模式按钮可切换到 **编辑模式** 或 **删除模式**。
 
 ### 工作原理
 
@@ -65,33 +41,4 @@ Command GUI Buttons 是 Minecraft 的 Fabric 模组，允许用户在其客户�
 
 ## 开发
 
-### 支持
-
-当前主开发版本: `1.21.11`
-
-并且使用 `预处理` 来兼容下列版本。
-
-**注意：我们仅接受以下版本的议题。**
-
-**请注意该信息的时效性，任何不在此列出的版本议题均会被关闭。**
-
-- Minecraft `1.16.5`
-- Minecraft `1.17.1`
-- Minecraft `1.18.2`
-- Minecraft `1.19.2`
-- Minecraft `1.19.3`
-- Minecraft `1.19.4`
-- Minecraft `1.20.6`
-- Minecraft `1.21.1`
-- Minecraft `1.21.5`
-- Minecraft `1.21.8`
-- Minecraft `1.21.10`
-- Minecraft `1.21.11`
-
-### 混淆映射表
-
-我们使用 **Mojang 官方** 混淆映射表来反混淆 Minecraft 并插入补丁程序。
-
-### 计划
-
-- [x] 使用 `预处理` 来支持低版本 Minecraft
+当前分支面向 Minecraft 26.4。使用 Java 25 和 Gradle Wrapper 构建。
